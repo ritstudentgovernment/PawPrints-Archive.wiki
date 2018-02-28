@@ -25,3 +25,34 @@ Verify that it was installed successfully:
 Should output something like the following (Your output may vary depending on the version installed):
 
 ```docker-compose version 1.19.0, build 9e633ef```
+
+# Build/Run Containers
+When running the containers for the first time, they have to be built which takes a few minutes. To get the app up and running, simply run
+
+```docker-compose up``` or ```docker-compose up -d``` (run in the background)
+
+This command will build and then run the containers. Be aware that the build might take a few minutes.
+
+If you are not running the `up` command in the background, you should see the following once the app is up and running:
+
+```
+huey_worker_1  | + queue_task_petition_responded
+huey_worker_1  | + queue_task_petition_reached
+huey_worker_1  | + queue_task_petition_received
+huey_worker_1  | + queue_task_petition_needs_approval
+huey_worker_1  | + queue_task_publish_petition_task
+web_1          | Operations to perform:
+web_1          |   Apply all migrations: admin, auth, contenttypes, petitions, profile, sessions
+worker_1       | 2018-02-28 21:04:03,182 - INFO - runworker - Using single-threaded worker.
+worker_1       | 2018-02-28 21:04:03,182 - INFO - runworker - Running worker against channel layer default (asgi_redis.core.RedisChannelLayer)
+worker_1       | 2018-02-28 21:04:03,183 - INFO - worker - Listening on channels http.request, websocket.connect, websocket.disconnect, websocket.receive
+web_1          | Running migrations:
+web_1          |   No migrations to apply.
+web_1          | 2018-02-28 21:04:04,088 INFO     Raven is not configured (logging is disabled). Please see the documentation for more information.
+web_1          | 2018-02-28 21:04:04,115 INFO     Starting server at tcp:port=8000:interface=0.0.0.0, channel layer pawprints.asgi:channel_layer.
+web_1          | 2018-02-28 21:04:04,116 INFO     HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+web_1          | 2018-02-28 21:04:04,116 INFO     Using busy-loop synchronous mode on channel layer
+web_1          | 2018-02-28 21:04:04,116 INFO     Listening on endpoint tcp:port=8000:interface=0.0.0.0
+```
+
+At this point, you can view the app at http://localhost:8000
