@@ -26,6 +26,23 @@ Should output something like the following (Your output may vary depending on th
 
 ```docker-compose version 1.19.0, build 9e633ef```
 
+# Get the Code and Set Environment Variables
+Clone the repository if you ave no already done so
+
+HTTPS:
+```git clone https://github.com/ritstudentgovernment/PawPrints.git```
+
+SSH:
+
+```git clone git@github.com:ritstudentgovernment/PawPrints.git```
+
+Set the environment variables by copying the template.env file.
+
+```cp template.env .env```
+
+Then set the variables in the `.env` file, the defaults should be fine and generally don't need to be changed if working in development. 
+
+
 # Build/Run Containers
 When running the containers for the first time, they have to be built which takes a few minutes. To get the app up and running, simply run
 
@@ -33,7 +50,7 @@ When running the containers for the first time, they have to be built which take
 
 This command will build and then run the containers. Be aware that the build might take a few minutes.
 
-If you are not running the `up` command in the background, you should see the following once the app is up and running:
+If you are not running the `up` command in the background, you should see something similar to the following once the app is up and running:
 
 ```
 huey_worker_1  | + queue_task_petition_responded
@@ -56,3 +73,8 @@ web_1          | 2018-02-28 21:04:04,116 INFO     Listening on endpoint tcp:port
 ```
 
 At this point, you can view the app at http://localhost:8000
+
+### PostgreSQL and Redis Volumes
+In order to persist data in the PostgreSQL and Redis containers, a volume is specified at `/pawprintsdata` . This means that Docker will create a directory on your machine at `/pawprintsdata` this will contain all the data for PostgreSQL and Redis.
+
+Another thing to note is that the DB_USER, DB_PASSWORD, and DB_NAME environment variables specified in the `.env` file, generate a default postgres user with password and table that PawPrints will use. They will only be generated the first time the container is built. In order to change them, you need to delete the volume at `/pawprintsdata` on your machine then rebuild the postgres container.
