@@ -27,7 +27,7 @@ Should output something like the following (Your output may vary depending on th
 ```docker-compose version 1.19.0, build 9e633ef```
 
 # Get the Code and Set Environment Variables
-Clone the repository if you ave no already done so
+Clone the repository if you have not already done so
 
 HTTPS:
 ```git clone https://github.com/ritstudentgovernment/PawPrints.git```
