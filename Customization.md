@@ -22,3 +22,8 @@ Modifying the `limit` parameter of the Vue instance will change how many images 
 
 You may change the default content of petitions by modifying `PETITION_DEFAULT_TITLE` and `PETITION_DEFAULT_BODY` in *petitions/views.py*
 
+## Sharing links
+
+PawPrints can share petitions on various social media platforms, you just need to tell it what the main URL to share is. For us it is `pawprints.rit.edu` but this will need to be updated for your instance of the application. This javascript variable is defined as `url` in *petitions/templates/index.html*
+
+You may also edit the platforms that you share to. To do this you update the `social` list in the Vue instance named `modalData` in the same *petitions/templates/index.html* page. You will need a link to an icon to display, and also the sharing link from the platform of your choice.
