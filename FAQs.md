@@ -16,3 +16,12 @@ If for some reason you need to get into the database, the best option is to use 
 ```docker exec -it pawprints_web_1 python manage.py dbshell```
 
 This will drop you right into a ```psql``` shell. In order for this to work, the database container must be running.
+
+## How do I scale workers?
+When deploying, you may need to scale the workers. Generally you should have a worker per core on the machine. Docker makes scaling easy. If you have not started any of the services yet. Simple run the following:
+
+```docker-compose up -d --scale worker=<num workers>```
+
+If the containers are already running, simple run:
+
+```docker-compose up -d --scale worker=<num workers> worker```
