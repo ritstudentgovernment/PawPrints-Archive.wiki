@@ -10,6 +10,14 @@ So if you wanted to call the mockdata command, it would look like:
 
 ```docker exec -it pawprints_web_1 python manage.py mockdata```
 
+2. Work in the container
+
+If you're going to be doing a lot of work in the container you can simply enter the container. To do that, run the following command:
+
+```docker exec -it pawprints_web_1 sh```
+
+This will drop you into a shell in the container.
+
 ## How do I access the database?
 If for some reason you need to get into the database, the best option is to use the Django command ```dbshell```. Assuming your ```.env``` file is set correctly, all you need to do to access the database is the following command.
 
