@@ -11,3 +11,6 @@ If you make any changes to a ```models.py``` file, you need to make sure you run
 ```docker exec -it pawprints_web_1 python manage.py makemigrations```
 
 This command will generate a migration file which you should commit along with your work.
+
+# Editing the Dockerfile
+When you edit the Dockerfile make sure you run ```docker-compose build``` before you bring the project back up with ```docker-compose```
