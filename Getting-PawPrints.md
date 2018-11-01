@@ -1,7 +1,7 @@
 ## **IN PROGRESS**
 
 The following guide will outline steps to deploy and use PawPrints for your school or organization.
-This guide assumes that you have a machine to deploy to and 
+This guide assumes that you have a machine to deploy to and are using nginx.
 
 ## Prerequisites 
 Follow the [installation guide](https://github.com/ritstudentgovernment/PawPrints/wiki/Installation)
