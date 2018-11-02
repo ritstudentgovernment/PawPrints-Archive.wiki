@@ -1,5 +1,3 @@
-## **IN PROGRESS**
-
 The following guide will outline steps to deploy and use PawPrints for your school or organization.
 This guide assumes that you have a machine to deploy to and are using nginx.
 
@@ -58,3 +56,9 @@ Once you have all of the following setup, you can run the app. Simply run ```doc
 Once you have the app running, you will want to generate the tags that you defined in ```config.yml```. To generate the tags, simply run ```docker exec -it pawprints_web_1 python manage.py createtags```. This will put the tags into the database.
 ## Create initial Admin
 You will want to create an admin so that you can add other staff and admins from inside the app. You will first have to log into the app with the account you would like to become admin. After logging in, run ```docker exec -it pawprints_web_1 python manage.py createadmin <email_address>```. This will set that user as an admin. From this point on, you can add admins and staff members from within the app in the Admin Panel located at ```https://yoururl.com/profile/manage/staff```
+
+## Nginx
+Nginx is used as the reverse proxy for the app. You will need it to serve the static assets located in the ```static``` directory. If you would like social media sites to pick up petition descriptions, you will also need to point crawlers/bots to the ```bots/<petition_id>``` endpoint.
+
+## Help/Support
+Since PawPrints is student run, we do not have much time to support other organizations with issues, but feel free to send an email to ```sgsvcs@rit.edu``` if you have any questions.
